@@ -1,0 +1,62 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'Lora', Georgia, serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Subtle archival paper grain overlay */
+.archival-paper-bg {
+  background-color: #F4EFE6;
+  background-image:
+    radial-gradient(at 18% 12%, rgba(214, 198, 174, 0.28) 0px, transparent 55%),
+    radial-gradient(at 85% 88%, rgba(196, 178, 152, 0.22) 0px, transparent 55%);
+}
+
+.dark .archival-paper-bg {
+  background-color: #161310;
+  background-image:
+    radial-gradient(at 18% 12%, rgba(92, 54, 28, 0.16) 0px, transparent 55%),
+    radial-gradient(at 85% 88%, rgba(64, 42, 24, 0.14) 0px, transparent 55%);
+}
+
+/* Diorama subtle living breath while narrating */
+@keyframes dioramaBreath {
+  0%, 100% {
+    transform: scale(1.015) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.045) translate3d(0, -4px, 0);
+  }
+}
+
+.diorama-breathing {
+  animation: dioramaBreath 18s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .diorama-breathing {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

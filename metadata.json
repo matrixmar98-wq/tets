@@ -1,0 +1,8 @@
+{
+  "name": "Die Uhr unter dem Schnee",
+  "description": "Ein illustriertes deutsches Hörbuch im 3D-Miniaturstil über die bewegenden Erinnerungen eines Kriegsüberlebenden.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
